@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var ctx = null, master = null, hum = null, boost = null;
+  var ctx = null, master = null, hum = null, boost = null, blast = null, blasting = null;
   var muted = false, tension = 0, loops = null;
   var files = { step: load("assets/step.mp3?v=7"), jumpscare: load("assets/jumpscare.mp3?v=7") };
   files.jumpscare.audio.loop = true;
@@ -39,9 +39,14 @@
         boost.connect(limit); limit.connect(ctx.destination);
       }
       // Starting and stopping it during a click lets phones play it later without one.
+      files.jumpscare.audio.muted = true;
       var p = files.jumpscare.audio.play();
       if (p) { p.catch(function () {}); }
       files.jumpscare.audio.pause();
+      if (window.BLAST) {
+        var bytes = Uint8Array.from(atob(window.BLAST), function (c) { return c.charCodeAt(0); });
+        ctx.decodeAudioData(bytes.buffer, function (sound) { blast = sound; }, function () {});
+      }
     }
     if (ctx.state === "suspended") { ctx.resume(); }
   }
@@ -88,19 +93,25 @@
   function jumpscare() {
     stopAmbience();
     files.step.audio.pause();
-    play("jumpscare", 1, function () {});     // no file: silence until the lunge
+    files.jumpscare.audio.pause();            // sudden silence, then slam() when he lunges
   }
 
-  // The hit when he lunges. Kept quiet so your jumpscare.mp3 is the main sound.
+  // The hit when he lunges: the bass-boosted blast, or a plain boom if it is missing.
   function slam() {
+    if (!ctx || !blast) { boom(); return; }
+    blasting = ctx.createBufferSource();
+    blasting.buffer = blast; blasting.connect(master); blasting.start();
+  }
+
+  function boom() {
     if (!ctx) { return; }
     var t = ctx.currentTime, length = 1.5, buffer = ctx.createBuffer(1, ctx.sampleRate * length, ctx.sampleRate);
     var data = buffer.getChannelData(0), i;
     for (i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3); }
     var noise = ctx.createBufferSource(), gain = ctx.createGain();
-    noise.buffer = buffer; gain.gain.value = 0.07;
+    noise.buffer = buffer; gain.gain.value = 0.3;
     noise.connect(gain); gain.connect(master); noise.start(t);
-    tone(120, 28, 0.9, 0.25, "sine");
+    tone(120, 28, 1.4, 0.6, "sine");
   }
 
   function heartbeat() {
@@ -138,6 +149,7 @@
   }
 
   function stopAll() {
+    if (blasting) { blasting.stop(); blasting = null; }
     stopAmbience();
     files.step.audio.pause();
     files.jumpscare.audio.pause();

@@ -222,7 +222,7 @@
         Hallway.setWrong(0);
         end(true, "Game over", "Triple T got you", "You got " + right + " right before your 5th wrong answer.",
           "The last answer was " + q.answer + ".");
-      }, 2600);
+      }, 3200);
     }, 2400);
   }
 
