@@ -3,9 +3,10 @@
 (function () {
   "use strict";
 
-  var ctx = null, master = null, hum = null;
+  var ctx = null, master = null, hum = null, boost = null;
   var muted = false, tension = 0, loops = null;
   var files = { step: load("assets/step.mp3?v=7"), jumpscare: load("assets/jumpscare.mp3?v=7") };
+  files.jumpscare.audio.loop = true;
 
   function load(path) {
     var file = { audio: new Audio(), state: "loading", onchange: null };
@@ -32,8 +33,8 @@
       master.connect(ctx.destination);
       // Online, make jumpscare.mp3 louder. Browsers don't allow this for a double-clicked file.
       if (/^http/.test(location.protocol)) {
-        var boost = ctx.createGain(), limit = ctx.createDynamicsCompressor();
-        boost.gain.value = 1.8;
+        var limit = ctx.createDynamicsCompressor();
+        boost = ctx.createGain();
         ctx.createMediaElementSource(files.jumpscare.audio).connect(boost);
         boost.connect(limit); limit.connect(ctx.destination);
       }
@@ -58,10 +59,15 @@
     osc.start(t); osc.stop(t + length + 0.05);
   }
 
+  function setVolume(name, volume) {
+    if (name === "jumpscare" && boost) { boost.gain.value = volume * 1.8; }
+    else { files[name].audio.volume = volume; }
+  }
+
   function play(name, volume, standIn) {
     var file = files[name];
     if (file.state === "missing") { standIn(); return; }
-    file.audio.volume = volume;
+    setVolume(name, volume);
     file.audio.muted = muted;
     file.audio.currentTime = 0;
     var p = file.audio.play();
@@ -115,6 +121,7 @@
         o.connect(hum.gain); o.start(); hum.oscs.push(o);
       });
     }
+    play("jumpscare", 0.22, function () {});    // loops quietly behind the whole round
     setTension(0);
     (function beat() {
       heartbeat();
@@ -139,6 +146,7 @@
   // 0 = far away, 1 = right in front of you
   function setTension(value) {
     tension = value;
+    setVolume("jumpscare", 0.22 + value * 0.38);
     if (hum) { hum.gain.gain.setTargetAtTime(0.05 + value * 0.16, ctx.currentTime, 0.6); }
   }
 
