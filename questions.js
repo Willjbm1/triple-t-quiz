@@ -159,6 +159,168 @@ window.QUESTIONS = [
     answer: "simp", accept: ["simping"],
     source: "https://www.merriam-webster.com/slang/simp" },
 
+  { type: "typed", q: "In slang, what does \"cap\" mean? (\"No cap!\")",
+    answer: "lie", accept: ["a lie", "lies", "lying", "fake", "false"],
+    source: "https://www.mentalfloss.com/culture/generations/generation-alpha-slang-terms" },
+
+  { type: "typed", q: "Finish the big 2025 debate: \"100 men vs 1 ___\"",
+    answer: "gorilla", accept: ["gorillas"],
+    notTypos: ["guerrilla", "godzilla"],
+    source: "https://en.wikipedia.org/wiki/100_men_versus_a_gorilla" },
+
+  { type: "typed", q: "Finish the ad: \"Nothing beats a Jet2 ___\"",
+    answer: "holiday", accept: ["holidays"],
+    source: "https://knowyourmeme.com/memes/nothing-beats-a-jet2-holiday" },
+
+  { type: "typed", q: "What breed is the dog in the Doge meme?",
+    answer: "Shiba Inu", accept: ["shiba"],
+    source: "https://en.wikipedia.org/wiki/Kabosu_(dog)" },
+
+  { type: "typed", q: "Who sings the song you hear when you get Rickrolled?",
+    answer: "Rick Astley", accept: ["astley"],
+    notTypos: ["rick", "rick ross"],
+    source: "https://melmagazine.com/en-us/story/an-oral-history-of-rickrolling" },
+
+  { type: "typed", q: "Big Chungus is a chunky version of which cartoon rabbit?",
+    answer: "Bugs Bunny", accept: ["bugs"],
+    notTypos: ["bunny"],
+    source: "https://en.wikipedia.org/wiki/List_of_Internet_phenomena" },
+
+  { type: "typed", q: "What kind of animal was Harambe?",
+    answer: "gorilla", accept: ["a gorilla"],
+    notTypos: ["guerrilla", "godzilla"],
+    source: "https://knowyourmeme.com/memes/harambe-the-gorilla" },
+
+  { type: "typed", q: "Finish the Minecraft movie line: \"I... am ___\"",
+    answer: "Steve", accept: ["i am steve"],
+    notTypos: ["steven", "stevie", "sleeve"],
+    source: "https://knowyourmeme.com/memes/subcultures/a-minecraft-movie" },
+
+  { type: "typed", q: "Finish the Minecraft movie line: \"Flint and ___\"",
+    answer: "steel", accept: ["flint and steel"],
+    notTypos: ["steep", "steer", "steed"],
+    source: "https://knowyourmeme.com/memes/subcultures/a-minecraft-movie" },
+
+  { type: "typed", q: "Finish the Jack Black song title: \"Steve's Lava ___\"",
+    answer: "Chicken", accept: ["lava chicken"],
+    notTypos: ["thicken", "chickens"],
+    source: "https://knowyourmeme.com/memes/steves-lava-chicken" },
+
+  { type: "typed", q: "The most-viewed video on YouTube is \"Baby ___ Dance\"",
+    answer: "Shark", accept: ["baby shark"],
+    notTypos: ["sharp", "share", "shank", "spark", "stark", "snark", "shack"],
+    source: "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos" },
+
+  { type: "typed", q: "Who sang \"Gangnam Style\"?",
+    answer: "Psy",
+    source: "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos" },
+
+  { type: "typed", q: "Which breakfast snack is Nyan Cat's body made of?",
+    answer: "Pop-Tart", accept: ["pop tarts", "a pop tart"],
+    notTypos: ["pop star", "pop art"],
+    source: "https://en.wikipedia.org/wiki/Nyan_Cat" },
+
+  { type: "typed", q: "Finish the Ugandan Knuckles line: \"Do you know da ___?\"",
+    answer: "way", accept: ["wae", "wey", "the way", "da wae", "de wey"],
+    source: "https://knowyourmeme.com/memes/ugandan-knuckles/" },
+
+  { type: "typed", q: "In 2019, people joked about storming Area ___",
+    answer: "51", accept: ["fifty one", "area 51"],
+    source: "https://en.wikipedia.org/wiki/Storm_Area_51" },
+
+  { type: "typed", q: "\"If we ___ run, we can move faster than their bullets\"",
+    answer: "Naruto", accept: ["naruto run"],
+    source: "https://en.wikipedia.org/wiki/Storm_Area_51" },
+
+  { type: "typed", q: "\"Crazy? I was crazy once. They locked me in a rubber room with ___\"",
+    answer: "rats", accept: ["rat"],
+    notTypos: ["arts", "star", "bats", "cats"],
+    source: "https://dailydot.com/memes/crazy-i-was-crazy-once-meme/" },
+
+  { type: "typed", q: "In Fortnite, everyone jumps out of the Battle ___",
+    answer: "Bus", accept: ["battle bus"],
+    source: "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale" },
+
+  { type: "typed", q: "When you win Fortnite, you get a Victory ___",
+    answer: "Royale", accept: ["royal", "victory royale"],
+    notTypos: ["royals", "morale"],
+    source: "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale" },
+
+  { type: "typed", q: "What animal is the main monster in 99 Nights in the Forest?",
+    answer: "deer", accept: ["a deer"],
+    notTypos: ["reed", "bear", "owl"],
+    source: "https://villains.fandom.com/wiki/The_Deer_(99_Nights_in_the_Forest)" },
+
+  { type: "typed", q: "Finish the name of the Roblox farming game: \"Grow a ___\"",
+    answer: "Garden", accept: ["grow a garden"],
+    notTypos: ["harden", "warden", "gardener"],
+    source: "https://fortune.com/2025/07/30/roblox-video-game-grow-a-garden-viral-summer-hit/" },
+
+  { type: "typed", q: "What first name does MrBeast go by in real life?",
+    answer: "Jimmy", accept: ["james", "jimmy donaldson"],
+    notTypos: ["timmy", "jimmie johnson", "jammy"],
+    source: "https://www.biography.com/youtubers/mrbeast" },
+
+  { type: "typed", q: "Which soccer star is IShowSpeed's idol?",
+    answer: "Ronaldo", accept: ["cristiano ronaldo", "cr7", "cristiano"],
+    notTypos: ["ronaldinho", "rolando"],
+    source: "https://www.dexerto.com/entertainment/ishowspeed-finally-meets-legendary-footballer-cristiano-ronaldo-2181063/" },
+
+  { type: "typed", q: "Freakbob is a freaky version of which cartoon character?",
+    answer: "SpongeBob", accept: ["spongebob squarepants"],
+    notTypos: ["sponge"],
+    source: "https://knowyourmeme.com/editorials/guides/whos-freakbob-the-freakybob-meme-showing-a-freaky-spongebob-explained" },
+
+  { type: "typed", q: "What does G.O.A.T. stand for?",
+    answer: "greatest of all time", accept: ["the greatest of all time"],
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "typed", q: "Someone's online too much. Tell them to go touch ___",
+    answer: "grass", accept: ["touch grass"],
+    notTypos: ["glass", "gross", "brass", "grasp", "crass"],
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "typed", q: "Got gossip? Spill the ___",
+    answer: "tea", accept: ["spill the tea"],
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "typed", q: "He's doing his thing, so let him ___",
+    answer: "cook", accept: ["let him cook"],
+    source: "https://knowyourmeme.com/editorials/guides/what-does-let-him-cook-mean-the-phrase-explained" },
+
+  { type: "typed", q: "Finish the movie title: \"KPop ___ Hunters\"",
+    answer: "Demon", accept: ["demons"],
+    notTypos: ["demo", "lemon", "melon"],
+    source: "https://www.netflix.com/tudum/articles/kpop-demon-hunters-most-popular-netflix-film" },
+
+  { type: "typed", q: "Finish this legendary name: \"Quandale ___\"",
+    answer: "Dingle", accept: ["quandale dingle"],
+    notTypos: ["single", "jingle", "tingle", "mingle", "dangle"],
+    source: "https://knowyourmeme.com/memes/quandale-dingle" },
+
+  { type: "typed", q: "What Star Wars word became an insult for robots and AI?",
+    answer: "clanker", accept: ["clankers"],
+    notTypos: ["clunker", "blanker", "flanker", "clanger"],
+    source: "https://www.npr.org/2025/08/06/nx-s1-5493360/clanker-robot-slur-star-wars" },
+
+  { type: "typed", q: "Finish the freezing 2014 trend: the Ice ___ Challenge",
+    answer: "Bucket", accept: ["ice bucket"],
+    notTypos: ["bracket", "budget"],
+    source: "https://says.com/my/fun/12-internet-challenges-that-went-viral-in-malaysia-in-the-past-decade" },
+
+  { type: "typed", q: "Everyone froze like store dummies in the ___ Challenge",
+    answer: "Mannequin", accept: ["manikin"],
+    source: "https://en.wikipedia.org/wiki/Mannequin_Challenge" },
+
+  { type: "typed", q: "\"Unc\" is short for which word?",
+    answer: "uncle", accept: ["an uncle"],
+    notTypos: ["uncles", "uncl"],
+    source: "https://www.merriam-webster.com/slang/unc" },
+
+  { type: "typed", q: "Which green nut is in Dubai chocolate?",
+    answer: "pistachio", accept: ["pistachios"],
+    source: "https://amp.knowyourmeme.com/memes/subcultures/dubai-chocolate-bar" },
+
   /* ---------- MULTIPLE CHOICE ---------- */
 
   { type: "choice", q: "What year did the first Skibidi Toilet episode come out?",
@@ -370,6 +532,218 @@ window.QUESTIONS = [
   { type: "choice", q: "What does it mean to \"crash out\"?",
     options: ["Lose control and freak out", "Win easily", "Tell a joke", "Go shopping"],
     answer: "Lose control and freak out",
-    source: "https://merriam-webster.com/slang/crash-out" }
+    source: "https://merriam-webster.com/slang/crash-out" },
+
+  { type: "choice", q: "Bombombini Gusini is a jet mixed with a...",
+    options: ["Goose", "Shark", "Penguin", "Hamster"], answer: "Goose",
+    source: "https://knowyourmeme.com/memes/italian-brainrot-ai-italian-animals" },
+
+  { type: "choice", q: "Frigo Camelo is a camel mixed with a...",
+    options: ["Fridge", "Toaster", "Guitar", "Bicycle"], answer: "Fridge",
+    source: "https://thetab.com/2025/04/24/here-is-the-full-list-from-the-bizzare-italian-brainrot-trend-thats-everywhere" },
+
+  { type: "choice", q: "La Vacca Saturno Saturnita is a cow mixed with...",
+    options: ["A planet", "A pizza", "A race car", "A volcano"], answer: "A planet",
+    source: "https://www.wikiwand.com/en/articles/Italian_brainrot" },
+
+  { type: "choice", q: "Boneca Ambalabu has a frog's head and what for a body?",
+    options: ["A tire", "A barrel", "A watermelon", "A teapot"], answer: "A tire",
+    source: "https://thetab.com/2025/04/24/here-is-the-full-list-from-the-bizzare-italian-brainrot-trend-thats-everywhere" },
+
+  { type: "choice", q: "Brr Brr Patapim is a monkey mixed with a...",
+    options: ["Tree", "Train", "Cloud", "Lamp"], answer: "Tree",
+    source: "https://www.wikiwand.com/en/articles/Italian_brainrot" },
+
+  { type: "choice", q: "If food is \"bussin\", it is...",
+    options: ["Delicious", "Burnt", "Too spicy", "Frozen"], answer: "Delicious",
+    source: "https://www.merriam-webster.com/dictionary/bussin" },
+
+  { type: "choice", q: "What is someone doing when they're \"yapping\"?",
+    options: ["Talking too much", "Falling asleep", "Running away", "Eating fast"], answer: "Talking too much",
+    source: "https://www.bustle.com/life/yapping-definition-tiktok" },
+
+  { type: "choice", q: "If something is \"mid\", it is...",
+    options: ["Not very good", "The best ever", "Super rare", "Really old"], answer: "Not very good",
+    source: "https://www.merriam-webster.com/slang/mid" },
+
+  { type: "choice", q: "What does \"we're cooked\" mean?",
+    options: ["We're in big trouble", "Dinner is ready", "We're winning", "It's too hot"], answer: "We're in big trouble",
+    source: "https://www.merriam-webster.com/slang/cooked" },
+
+  { type: "choice", q: "What does it mean if you've hit \"unc status\"?",
+    options: ["You seem old", "You're famous", "You're rich", "You got a pet"], answer: "You seem old",
+    source: "https://www.merriam-webster.com/slang/unc" },
+
+  { type: "choice", q: "What does \"goated\" mean?",
+    options: ["One of the best", "Really stubborn", "Very hungry", "Covered in hair"], answer: "One of the best",
+    source: "https://purewow.com/family/gen-alpha-slang-phrases" },
+
+  { type: "choice", q: "What is \"the ick\"?",
+    options: ["Suddenly being turned off by someone", "A stomach bug", "A slime video", "A dance move"], answer: "Suddenly being turned off by someone",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "You got \"ratioed\" online. What happened?",
+    options: ["Way more replies than likes", "You won a giveaway", "Your account got verified", "Your video went private"], answer: "Way more replies than likes",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "What is a \"stan\"?",
+    options: ["A super obsessed fan", "A bad driver", "A new student", "A fake account"], answer: "A super obsessed fan",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "What do you do when you \"yeet\" something?",
+    options: ["Throw it hard", "Eat it slowly", "Hide it", "Fix it"], answer: "Throw it hard",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "What does it mean to \"flex\"?",
+    options: ["Show off", "Give up", "Apologize", "Be late"], answer: "Show off",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "If you \"slay\", you...",
+    options: ["Do something really well", "Sleep all day", "Lose badly", "Forget your lines"], answer: "Do something really well",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "\"I lowkey like this song\" means you like it...",
+    options: ["A little, or secretly", "More than anything", "Only when it's quiet", "Only as a joke"], answer: "A little, or secretly",
+    source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
+
+  { type: "choice", q: "Who is your \"opp\"?",
+    options: ["Your enemy", "Your best friend", "Your teacher", "Your cousin"], answer: "Your enemy",
+    source: "https://www.aol.com/lifestyle/55-gen-alpha-slang-words-111000641.html" },
+
+  { type: "choice", q: "Which song plays in the Jet2 holiday meme?",
+    options: ["Hold My Hand", "Call Me Maybe", "Shake It Off", "Firework"], answer: "Hold My Hand",
+    source: "https://www.nme.com/news/music/jess-glynnes-hold-my-hand-takes-on-life-of-its-own-after-becoming-viral-jet2-holiday-meme-3879375" },
+
+  { type: "choice", q: "What was Grumpy Cat's real name?",
+    options: ["Tardar Sauce", "Sir Frowns", "Mustard", "Princess Fluff"], answer: "Tardar Sauce",
+    source: "https://en.wikipedia.org/wiki/Grumpy_Cat" },
+
+  { type: "choice", q: "What's the cat called in the \"woman yelling at a cat\" meme?",
+    options: ["Smudge", "Garfield", "Whiskers", "Biscuit"], answer: "Smudge",
+    source: "https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat" },
+
+  { type: "choice", q: "Which viral kid made the Floss dance famous?",
+    options: ["Backpack Kid", "The Rizzler", "Big Justice", "Walmart Yodel Kid"], answer: "Backpack Kid",
+    source: "https://knowyourmeme.com/memes/the-floss" },
+
+  { type: "choice", q: "Which singer had Backpack Kid dance with her on SNL?",
+    options: ["Katy Perry", "Ariana Grande", "Billie Eilish", "Adele"], answer: "Katy Perry",
+    source: "https://knowyourmeme.com/memes/the-floss" },
+
+  { type: "choice", q: "Which NFL star helped make the Griddy famous?",
+    options: ["Justin Jefferson", "Tom Brady", "Patrick Mahomes", "Peyton Manning"], answer: "Justin Jefferson",
+    source: "https://en.wikipedia.org/wiki/Griddy" },
+
+  { type: "choice", q: "Which country are the Coffin Dance guys from?",
+    options: ["Ghana", "Jamaica", "France", "Mexico"], answer: "Ghana",
+    source: "https://knowyourmeme.com/memes/coffin-dance-dancing-pallbearers" },
+
+  { type: "choice", q: "What song plays in the Coffin Dance meme?",
+    options: ["Astronomia", "Sandstorm", "Levels", "Animals"], answer: "Astronomia",
+    source: "https://knowyourmeme.com/memes/astronomia" },
+
+  { type: "choice", q: "What was the first YouTube video to hit 1 billion views?",
+    options: ["Gangnam Style", "Baby Shark", "Despacito", "Charlie Bit My Finger"], answer: "Gangnam Style",
+    source: "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos" },
+
+  { type: "choice", q: "Raygun went viral at the 2024 Olympics for which event?",
+    options: ["Breaking (breakdancing)", "Diving", "Skateboarding", "Archery"], answer: "Breaking (breakdancing)",
+    source: "https://www.nbcnews.com/pop-culture/pop-culture-news/2024-olympics-viral-internet-favorites-rcna164597" },
+
+  { type: "choice", q: "Which country did Raygun compete for?",
+    options: ["Australia", "Canada", "England", "Japan"], answer: "Australia",
+    source: "https://www.nbcnews.com/pop-culture/pop-culture-news/2024-olympics-viral-internet-favorites-rcna164597" },
+
+  { type: "choice", q: "What made the Turkish Olympic shooter look so chill?",
+    options: ["A hand in his pocket", "He wore pajamas", "He was eating a sandwich", "He sat in a beach chair"], answer: "A hand in his pocket",
+    source: "https://awfulannouncing.com/olympics/paris-2024-athlete-memes.html" },
+
+  { type: "choice", q: "Which superhero's alter ego was Pommel Horse Guy compared to?",
+    options: ["Clark Kent", "Bruce Wayne", "Peter Parker", "Tony Stark"], answer: "Clark Kent",
+    source: "https://www.nbcnews.com/pop-culture/pop-culture-news/2024-olympics-viral-internet-favorites-rcna164597" },
+
+  { type: "choice", q: "Which two YouTubers launched Prime?",
+    options: ["Logan Paul and KSI", "Dan and Phil", "Rhett and Link", "Smosh"], answer: "Logan Paul and KSI",
+    source: "https://www.grocerygazette.co.uk/2023/08/02/rise-viral-grocery-products/" },
+
+  { type: "choice", q: "Which YouTuber started Feastables chocolate?",
+    options: ["MrBeast", "Markiplier", "PewDiePie", "Ryan Trahan"], answer: "MrBeast",
+    source: "https://www.grocerygazette.co.uk/2023/08/02/rise-viral-grocery-products/" },
+
+  { type: "choice", q: "Where did KPop Demon Hunters become the most-watched movie ever?",
+    options: ["Netflix", "Disney+", "Hulu", "Peacock"], answer: "Netflix",
+    source: "https://www.netflix.com/tudum/articles/kpop-demon-hunters-most-popular-netflix-film" },
+
+  { type: "choice", q: "What's the girl group called in KPop Demon Hunters?",
+    options: ["HUNTR/X", "BLACKPINK", "TWICE", "NewJeans"], answer: "HUNTR/X",
+    source: "https://www.netflix.com/tudum/articles/kpop-demon-hunters-release-date-cast-news" },
+
+  { type: "choice", q: "In KPop Demon Hunters, what are the Saja Boys really?",
+    options: ["Demons", "Robots", "Vampires", "Aliens"], answer: "Demons",
+    source: "https://www.nbcnews.com/pop-culture/pop-culture-news/kpop-demon-hunters-netflix-saja-boys-huntrx-top-music-charts-rcna217821" },
+
+  { type: "choice", q: "What is the biggest hit song from KPop Demon Hunters?",
+    options: ["Golden", "Silver", "Diamond", "Dynamite"], answer: "Golden",
+    source: "https://about.netflix.com/en/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary" },
+
+  { type: "choice", q: "Which drink does a \"performative male\" carry around?",
+    options: ["Matcha", "Hot chocolate", "Orange juice", "Root beer"], answer: "Matcha",
+    source: "https://knowyourmeme.com/memes/performative-male" },
+
+  { type: "choice", q: "What do you do in Roblox's Dress to Impress?",
+    options: ["Make outfits for a theme", "Run a pizza shop", "Escape a prison", "Race cars"], answer: "Make outfits for a theme",
+    source: "https://varsity.co.uk/fashion/28397" },
+
+  { type: "choice", q: "In 99 Nights in the Forest, what keeps your camp safe?",
+    options: ["The campfire", "A dragon", "A giant fan", "Loud music"], answer: "The campfire",
+    source: "https://www.sportskeeda.com/roblox-news/99-nights-forest-a-beginner-s-guide" },
+
+  { type: "choice", q: "How many missing kids are there in 99 Nights in the Forest?",
+    options: ["4", "1", "9", "99"], answer: "4",
+    source: "https://beebom.com/roblox-99-nights-in-the-forest-endings/amp/" },
+
+  { type: "choice", q: "Who first made Grow a Garden?",
+    options: ["A 16-year-old", "MrBeast", "A team at Nintendo", "A real farmer"], answer: "A 16-year-old",
+    source: "https://fortune.com/2025/07/30/roblox-video-game-grow-a-garden-viral-summer-hit/" },
+
+  { type: "choice", q: "Among Us blew up in 2020. What year did it come out?",
+    options: ["2018", "2010", "2014", "2020"], answer: "2018",
+    source: "https://knowyourmeme.com/memes/subcultures/among-us" },
+
+  { type: "choice", q: "\"Amogus\" is a goofy way of saying which game?",
+    options: ["Among Us", "Minecraft", "Mario Kart", "Animal Crossing"], answer: "Among Us",
+    source: "https://knowyourmeme.com/memes/amogus" },
+
+  { type: "choice", q: "Which year did fidget spinners take over schools?",
+    options: ["2017", "2005", "2011", "2023"], answer: "2017",
+    source: "https://www.npr.org/2017/05/04/526931943/fidget-spinner-emerges-as-must-have-toy-of-the-year" },
+
+  { type: "choice", q: "Where was the famous 2016 water bottle flip done?",
+    options: ["A school talent show", "A football game", "A grocery store", "A wedding"], answer: "A school talent show",
+    source: "https://en.wikipedia.org/wiki/Bottle_flipping" },
+
+  { type: "choice", q: "What was the Distracted Boyfriend picture originally?",
+    options: ["A stock photo", "A movie scene", "A wedding photo", "A painting"], answer: "A stock photo",
+    source: "https://en.wikipedia.org/wiki/Distracted_boyfriend" },
+
+  { type: "choice", q: "What were people hoping to find when they stormed Area 51?",
+    options: ["Aliens", "Gold", "Dinosaurs", "Free Wi-Fi"], answer: "Aliens",
+    source: "https://www.npr.org/2019/07/15/741938966/more-than-1-million-people-agree-to-storm-area-51-but-the-air-force-says-stay-ho" },
+
+  { type: "choice", q: "Where did the name Quandale Dingle first go viral from?",
+    options: ["A computer login screen", "A cereal box", "A movie poster", "A street sign"], answer: "A computer login screen",
+    source: "https://knowyourmeme.com/memes/quandale-dingle" },
+
+  { type: "choice", q: "What does Nyan Cat leave behind it?",
+    options: ["A rainbow", "Bubbles", "Fire", "Paw prints"], answer: "A rainbow",
+    source: "https://en.wikipedia.org/wiki/Nyan_Cat" },
+
+  { type: "choice", q: "Which song is the Mannequin Challenge known for?",
+    options: ["Black Beatles", "Harlem Shake", "Old Town Road", "Uptown Funk"], answer: "Black Beatles",
+    source: "https://en.wikipedia.org/wiki/Black_Beatles" },
+
+  { type: "choice", q: "Which game series is Ugandan Knuckles from?",
+    options: ["Sonic the Hedgehog", "Super Mario", "Pokemon", "Crash Bandicoot"], answer: "Sonic the Hedgehog",
+    source: "https://knowyourmeme.com/memes/ugandan-knuckles/" }
 
 ];

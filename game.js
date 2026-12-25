@@ -64,22 +64,54 @@
     return a;
   }
 
+  // Questions already asked, oldest first. Saved so it survives closing the browser.
+  var SEEN_KEY = "triple-t-seen", seen = [];
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch (e) { /* start fresh */ }
+  if (!Array.isArray(seen)) { seen = []; }
+
+  function markSeen(q) {
+    seen = seen.filter(function (text) { return text !== q.q; }).concat(q.q);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* private window */ }
+  }
+
+  // Would one of these two questions give away the other's answer?
+  function clash(a, b) {
+    function has(text, answer) {
+      return (" " + Matching.normalize(text) + " ").indexOf(" " + Matching.normalize(answer) + " ") !== -1;
+    }
+    function gives(from, to) {
+      return has(from.q, to.answer) || (to.type === "typed" && has((from.options || []).concat(from.answer).join(" "), to.answer));
+    }
+    return gives(a, b) || gives(b, a);
+  }
+
   function pickRound() {
-    var typed = shuffle(bank.filter(function (q) { return q.type === "typed"; }));
-    var choice = shuffle(bank.filter(function (q) { return q.type === "choice"; }));
-    // At least 4 of each type (if there are enough), then anything.
-    var picked = typed.splice(0, 4).concat(choice.splice(0, 4));
-    picked = shuffle(picked.concat(shuffle(typed.concat(choice)).slice(0, ROUND - picked.length)));
-    // If another question's wording gives away a typed answer, ask the typed one first.
-    picked.slice().forEach(function (q) {
-      if (q.type !== "typed") { return; }
-      var word = " " + Matching.normalize(q.answer) + " ", at = picked.indexOf(q);
-      var leak = picked.findIndex(function (o) {
-        return o !== q && (" " + Matching.normalize([o.q].concat(o.options || [o.answer]).join(" ")) + " ").indexOf(word) !== -1;
+    function isNew(q) { return seen.indexOf(q.q) === -1; }
+    function count(list, type) { return list.filter(function (q) { return q.type === type; }).length; }
+    var fresh = bank.filter(isNew);
+    // Nearly everything has been asked: bring back the older half, but not the recent ones.
+    if (fresh.length < ROUND * 1.5 || count(fresh, "typed") < 6 || count(fresh, "choice") < 9) {
+      seen = seen.slice(-Math.floor(bank.length / 2));
+      fresh = bank.filter(isNew);
+    }
+    // Keep typed and multiple choice mixed, in proportion to what is left.
+    var left = { typed: Math.round(ROUND * count(fresh, "typed") / (fresh.length || 1)) };
+    left.typed = Math.max(4, Math.min(ROUND - 4, left.typed));
+    left.choice = ROUND - left.typed;
+
+    var picked = [];
+    function take(list, allowed) {
+      list.forEach(function (q) {
+        if (picked.length < ROUND && picked.indexOf(q) === -1 && allowed(q)) { picked.push(q); left[q.type]--; }
       });
-      if (leak !== -1 && leak < at) { picked.splice(at, 1); picked.splice(leak, 0, q); }
-    });
-    return picked;
+    }
+    function noClash(q) { return !picked.some(function (p) { return clash(p, q); }); }
+    fresh = shuffle(fresh);
+    take(fresh, function (q) { return left[q.type] > 0 && noClash(q); });
+    take(fresh, noClash);
+    take(shuffle(bank), noClash);              // only needed for a small questions.js
+    take(shuffle(bank), function () { return true; });
+    return shuffle(picked);
   }
 
   /* ---- playing ---- */
@@ -115,6 +147,7 @@
 
   function ask() {
     var q = round[index];
+    markSeen(q);
     drawHud();
     el.question.textContent = q.q;
     el.feedback.textContent = ""; el.feedback.className = "";
