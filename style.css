@@ -78,12 +78,20 @@ h2#question { margin: 0 0 16px; font-size: 24px; line-height: 1.3; font-weight: 
 #end-score { font-size: 24px; }
 .caught #end-title { color: #ef5a45; }
 
-#scare { position: fixed; inset: 0; z-index: 5; background: #160302; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-#scare > * { animation: lunge .32s cubic-bezier(.2,.9,.3,1) both, shake .13s linear .32s 11; }
+#scare { position: fixed; inset: 0; z-index: 5; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+/* First his face comes out of the dark, then he lunges and fills the screen. */
+#scare.creep > * {
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  animation: creep 2.4s cubic-bezier(.5, 0, .8, .5) both;
+}
+#scare.lunge { background: #3a0503; }
+#scare.lunge > * { animation: lunge .22s cubic-bezier(.2,.9,.3,1) both, shake .13s linear .22s 11, loom .9s ease-in 1.65s both; }
+@keyframes creep { from { transform: scale(.25); filter: brightness(.03); } to { transform: scale(.6); filter: brightness(.4); } }
+@keyframes loom { from { transform: scale(1.12); } to { transform: scale(2.3); } }
 /* Fills the screen from the top of the picture, so a tall picture shows the face up close. */
 #scare img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .placeholder { display: flex; align-items: center; justify-content: center; text-align: center; width: min(60vw, 60vh); height: 88vh; background: #777; color: #111; font-size: 28px; }
-@keyframes lunge { from { transform: scale(.35); } to { transform: scale(1.12); } }
+@keyframes lunge { from { transform: scale(.6); } to { transform: scale(1.12); } }
 @keyframes shake {
   0%, 100% { transform: scale(1.12); } 25% { transform: scale(1.14) translate(-10px, 6px); }
   75% { transform: scale(1.14) translate(10px, -6px); }
@@ -95,5 +103,13 @@ h2#question { margin: 0 0 16px; font-size: 24px; line-height: 1.3; font-weight: 
   h2#question { font-size: 20px; } #options { gap: 8px; } #options button { padding: 8px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #scare > * { animation: none; }
+  #scare.creep > *, #scare.lunge > * { animation: none; }
+  #scare.creep > * { transform: scale(.5); filter: brightness(.3); }
+}
+/* Tall phone screens: aim at his face, which is near the top of the picture. */
+@media (max-aspect-ratio: 3/4) {
+  #scare > * { transform-origin: 50% 18%; }
+  #scare.creep > * {
+    -webkit-mask-image: radial-gradient(45vw 45vw at 50% 18%, #000 45%, transparent); mask-image: radial-gradient(45vw 45vw at 50% 18%, #000 45%, transparent);
+  }
 }

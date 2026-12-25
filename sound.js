@@ -71,9 +71,21 @@
   function jumpscare() {
     stopAmbience();
     files.step.audio.pause();
-    play("jumpscare", 1, function () {
-      tone(310, 90, 1.3, 0.35, "sawtooth"); tone(437, 120, 1.3, 0.3, "square");
-    });
+    play("jumpscare", 1, function () {});     // no file: only the low rumble until the lunge
+    tone(46, 70, 2.4, 0.3, "sine");
+  }
+
+  // The hit when he lunges: a deep boom, a burst of noise and a falling scream.
+  function slam() {
+    if (!ctx) { return; }
+    var t = ctx.currentTime, length = 1.5, buffer = ctx.createBuffer(1, ctx.sampleRate * length, ctx.sampleRate);
+    var data = buffer.getChannelData(0), i;
+    for (i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3); }
+    var noise = ctx.createBufferSource(), gain = ctx.createGain();
+    noise.buffer = buffer; gain.gain.value = 0.3;
+    noise.connect(gain); gain.connect(master); noise.start(t);
+    tone(120, 28, 1.4, 0.5, "sine");
+    tone(880, 180, 1.2, 0.14, "sawtooth"); tone(933, 170, 1.2, 0.14, "sawtooth");
   }
 
   function heartbeat() {
@@ -129,7 +141,7 @@
   }
 
   window.Sound = {
-    files: files, unlock: unlock, step: step, jumpscare: jumpscare, startAmbience: startAmbience,
+    files: files, unlock: unlock, step: step, jumpscare: jumpscare, slam: slam, startAmbience: startAmbience,
     stopAmbience: stopAmbience, stopAll: stopAll, setTension: setTension, setMuted: setMuted,
     right: function () { tone(520, 780, 0.18, 0.12, "triangle"); }
   };

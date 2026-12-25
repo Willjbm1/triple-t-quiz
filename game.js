@@ -211,22 +211,27 @@
 
   /* ---- endings ---- */
 
+  // Lights out, his sound starts and his face comes out of the dark, then he lunges.
   function jumpscare() {
-    var face;
+    var face, q = round[index];
     if (Hallway.chaser.state === "found") {
       face = document.createElement("img"); face.src = Hallway.chaser.image.src; face.alt = "";
     } else {
       face = document.createElement("div"); face.className = "placeholder"; face.textContent = "chaser.png goes here";
     }
-    el.scare.textContent = ""; el.scare.appendChild(face); el.scare.hidden = false;
+    el.scare.textContent = ""; el.scare.className = "creep"; el.scare.appendChild(face); el.scare.hidden = false;
     Sound.jumpscare();
-    var q = round[index];
     later = window.setTimeout(function () {
-      el.scare.hidden = true;
-      Hallway.setWrong(0);
-      end(true, "Game over", "Triple T got you", "You got " + right + " right before your 5th wrong answer.",
-        "The last answer was " + q.answer + ".");
-    }, 2300);
+      el.scare.className = "lunge";
+      Sound.slam();
+      later = window.setTimeout(function () {
+        el.scare.hidden = true;
+        Sound.stopAll();
+        Hallway.setWrong(0);
+        end(true, "Game over", "Triple T got you", "You got " + right + " right before your 5th wrong answer.",
+          "The last answer was " + q.answer + ".");
+      }, 2600);
+    }, 2400);
   }
 
   function finishRound() {
