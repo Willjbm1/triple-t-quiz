@@ -2,326 +2,278 @@
    YOUR QUESTIONS - edit this file in Notepad, save it, then
    refresh the game in your browser.
 
-   MULTIPLE CHOICE (exactly 4 options; the game shuffles them):
+   Every question looks like this (exactly 4 options; the game
+   shuffles them):
      { type: "choice",
        q: "The question?",
        options: ["Option A", "Option B", "Option C", "Option D"],
        answer: "Option B" },          <- must match one option exactly
 
-   TYPED ANSWER:
-     { type: "typed",
-       q: "The question?",
-       answer: "main answer",         <- this is what the game shows
-       accept: ["another way to say it"],     <- optional
-       notTypos: ["real word that is close"] }, <- optional
-
-   Capitals and punctuation never matter, and small typos are
-   allowed. "notTypos" is for real words that are nearly the
-   answer but wrong, such as "stigma" for "sigma".
-
    RULES
    - Keep the comma after every } and quotes around all text.
    - To use a " inside text, write \" instead.
-   - Keep at least 15 questions, with some of each type.
+   - Keep at least 15 questions.
    - "source" is only a note of where the fact was checked.
      The game ignores it, so you can leave it out.
    ============================================================ */
 
 window.QUESTIONS = [
 
-  /* ---------- TYPED ---------- */
-
-  { type: "typed", q: "Finish the phrase: \"What the ___?\"",
-    answer: "sigma", accept: ["what the sigma", "erm what the sigma"],
-    notTypos: ["stigma", "sigmoid", "magma", "enigma"],
+  { type: "choice", q: "Finish the phrase: \"What the ___?\"",
+    options: ["sigma", "skibidi", "gyatt", "bruh"], answer: "sigma",
     source: "https://knowyourmeme.com/memes/erm-what-the-sigma" },
 
-  { type: "typed", q: "Finish the meme: \"Six ___\"",
-    answer: "seven", accept: ["7", "six seven", "67", "6 7"],
-    notTypos: ["even", "sever", "severn", "eleven", "seventy"],
+  { type: "choice", q: "Finish the meme: \"Six ___\"",
+    options: ["seven", "nine", "four", "two"], answer: "seven",
     source: "https://www.cbsnews.com/news/dictionary-67-2025-word-of-the-year-meaning" },
 
-  { type: "typed", q: "Which number was Dictionary.com's 2025 Word of the Year?",
-    answer: "67", accept: ["6 7", "six seven", "sixty seven"],
+  { type: "choice", q: "Which number was Dictionary.com's 2025 Word of the Year?",
+    options: ["67", "69", "420", "21"], answer: "67",
     source: "https://www.smithsonianmag.com/smart-news/the-term-67-is-impossible-to-define-it-just-became-dictionary-coms-word-of-the-year-for-2025-180987650/" },
 
-  { type: "typed", q: "Finish the name of the web series: \"Skibidi ___\"",
-    answer: "toilet", accept: ["toilets", "skibidi toilet"],
-    notTypos: ["toiled", "toiler"],
+  { type: "choice", q: "Finish the name of the web series: \"Skibidi ___\"",
+    options: ["toilet", "sink", "bathtub", "fridge"], answer: "toilet",
     source: "https://en.wikipedia.org/wiki/Skibidi_Toilet" },
 
-  { type: "typed", q: "Your friend steals one of your fries. That's the ___ tax.",
-    answer: "Fanum", accept: ["fanum tax"],
-    notTypos: ["fan", "fandom", "panem"],
+  { type: "choice", q: "Your friend steals one of your fries. That's the ___ tax.",
+    options: ["Fanum", "Sigma", "Ohio", "Rizz"], answer: "Fanum",
     source: "https://www.merriam-webster.com/slang/fanum-tax" },
 
-  { type: "typed", q: "Oxford says \"rizz\" is short for which word?",
-    answer: "charisma", notTypos: ["charismatic", "chrism"],
+  { type: "choice", q: "Oxford says \"rizz\" is short for which word?",
+    options: ["charisma", "charming", "horizon", "risky"], answer: "charisma",
     source: "https://corp.oup.com/news/rizz-crowned-oxford-word-of-the-year-2023/" },
 
-  { type: "typed", q: "What was Oxford's Word of the Year for 2024? (two words)",
-    answer: "brain rot", accept: ["brainrot"],
-    notTypos: ["brain rat", "brain dot", "brain root", "brain robot"],
+  { type: "choice", q: "What was Oxford's Word of the Year for 2024?",
+    options: ["brain rot", "touch grass", "main character", "no cap"], answer: "brain rot",
     source: "https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/" },
 
-  { type: "typed", q: "Finish the meme about weird stuff: \"Only in ___\"",
-    answer: "Ohio", accept: ["only in ohio"],
+  { type: "choice", q: "Finish the meme about weird stuff: \"Only in ___\"",
+    options: ["Ohio", "Texas", "Florida", "Canada"], answer: "Ohio",
     source: "https://en.wikipedia.org/wiki/Ohio_(meme)" },
 
-  { type: "typed", q: "What color was the Grimace Shake?",
-    answer: "purple", notTypos: ["purpose", "people", "purge"],
+  { type: "choice", q: "What color was the Grimace Shake?",
+    options: ["purple", "green", "orange", "blue"], answer: "purple",
     source: "https://en.wikipedia.org/wiki/Grimace_Shake" },
 
-  { type: "typed", q: "What animal is Tralalero Tralala?",
-    answer: "shark", accept: ["a shark", "sharks"],
-    notTypos: ["sharp", "share", "shank", "spark", "stark", "snark", "shack", "hark"],
+  { type: "choice", q: "What animal is Tralalero Tralala?",
+    options: ["shark", "crocodile", "dolphin", "elephant"], answer: "shark",
     source: "https://knowyourmeme.com/memes/italian-brainrot-ai-italian-animals" },
 
-  { type: "typed", q: "Ballerina Cappuccina's head is a cup of what?",
-    answer: "cappuccino", accept: ["coffee"], notTypos: ["toffee"],
+  { type: "choice", q: "Ballerina Cappuccina's head is a cup of what?",
+    options: ["cappuccino", "hot chocolate", "tea", "soup"], answer: "cappuccino",
     source: "https://dailydot.com/memes/ballerina-cappuccina-meme-italian-brainrot/" },
 
-  { type: "typed", q: "Finish the catchphrase: \"Very ___, very mindful\"",
-    answer: "demure", accept: ["very demure"],
-    notTypos: ["demur", "demurs", "demurer", "mature", "demise"],
+  { type: "choice", q: "Finish the catchphrase: \"Very ___, very mindful\"",
+    options: ["demure", "sleepy", "spicy", "dramatic"], answer: "demure",
     source: "https://www.npr.org/2024/11/26/nx-s1-5206433/demure-word-of-the-year-jools-lebron" },
 
-  { type: "typed", q: "\"Imagine if ___ got a low taper fade\"",
-    answer: "Ninja", notTypos: ["ninjas", "nina"],
+  { type: "choice", q: "\"Imagine if ___ got a low taper fade\"",
+    options: ["Ninja", "MrBeast", "Drake", "Shrek"], answer: "Ninja",
     source: "https://knowyourmeme.com/memes/imagine-if-ninja-got-a-low-taper-fade" },
 
-  { type: "typed", q: "Plug your nose and wave your other arm. That's the ___ dance.",
-    answer: "scuba", accept: ["scuba dance", "scuba juke"],
-    notTypos: ["cuba", "scub", "scab", "tuba"],
+  { type: "choice", q: "Plug your nose and wave your other arm. That's the ___ dance.",
+    options: ["scuba", "snorkel", "dolphin", "mermaid"], answer: "scuba",
     source: "https://knowyourmeme.com/memes/scuba-dance" },
 
-  { type: "typed", q: "\"Delulu\" is slang for which longer word?",
-    answer: "delusional", notTypos: ["delusion", "delusions", "illusional"],
+  { type: "choice", q: "\"Delulu\" is slang for which longer word?",
+    options: ["delusional", "delicious", "deluxe", "delightful"], answer: "delusional",
     source: "https://www.merriam-webster.com/slang/delulu" },
 
-  { type: "typed", q: "The meme dog in a grey sweater: \"I'm just a ___ guy\"",
-    answer: "chill", accept: ["chill guy"],
-    notTypos: ["child", "chili", "chilli", "chilly", "chills", "hill", "chin", "shill"],
+  { type: "choice", q: "The meme dog in a grey sweater: \"I'm just a ___ guy\"",
+    options: ["chill", "sad", "cool", "normal"], answer: "chill",
     source: "https://en.wikipedia.org/wiki/Chill_Guy" },
 
-  { type: "typed", q: "What animal is the viral zoo star Moo Deng?",
-    answer: "hippo", accept: ["pygmy hippo", "hippopotamus", "pygmy hippopotamus", "baby hippo", "hippos"],
-    notTypos: ["hippy", "hippie", "hip"],
+  { type: "choice", q: "What animal is the viral zoo star Moo Deng?",
+    options: ["hippo", "panda", "elephant", "otter"], answer: "hippo",
     source: "https://www.npr.org/2025/07/10/g-s1-77090/thousands-celebrate-baby-hippo-moo-dengs-first-birthday-at-a-thailand-zoo" },
 
-  { type: "typed", q: "Finish the Minecraft movie line: \"Chicken ___!\"",
-    answer: "jockey", accept: ["chicken jockey"],
-    notTypos: ["hockey", "jockeyed", "joker", "nugget"],
+  { type: "choice", q: "Finish the Minecraft movie line: \"Chicken ___!\"",
+    options: ["jockey", "nugget", "sandwich", "dinner"], answer: "jockey",
     source: "https://www.nme.com/news/film/minecraft-movie-chicken-jockey-viral-meme-scene-3852482" },
 
-  { type: "typed", q: "The pig-headed man is calling you! \"John ___ is calling\"",
-    answer: "Pork", accept: ["john pork"],
+  { type: "choice", q: "The pig-headed man is calling you! \"John ___ is calling\"",
+    options: ["Pork", "Bacon", "Ham", "Hog"], answer: "Pork",
     source: "https://knowyourmeme.com/memes/people/john-pork-john-pork-is-calling" },
 
-  { type: "typed", q: "Who got blamed for killing John Pork? \"Tim ___\"",
-    answer: "Cheese", accept: ["tim cheese"], notTypos: ["cheesy", "chess", "cheers"],
+  { type: "choice", q: "Who got blamed for killing John Pork? \"Tim ___\"",
+    options: ["Cheese", "Bread", "Pickle", "Butter"], answer: "Cheese",
     source: "https://knowyourmeme.com/memes/tim-cheese" },
 
-  { type: "typed", q: "In Among Us, which 3-letter word means someone seems guilty?",
-    answer: "sus", accept: ["suspicious"],
+  { type: "choice", q: "In Among Us, which word means someone seems guilty?",
+    options: ["sus", "mid", "cap", "lit"], answer: "sus",
     source: "https://knowyourmeme.com/memes/sus-among-us" },
 
-  { type: "typed", q: "Someone says \"69\". What one word does the internet reply?",
-    answer: "nice", accept: ["noice"],
+  { type: "choice", q: "Someone says \"69\". What does the internet reply?",
+    options: ["nice", "gross", "wow", "why"], answer: "nice",
     source: "https://melmagazine.com/en-us/story/69-memes-nice-meme-history" },
 
-  { type: "typed", q: "Finish the meme: \"1, 2, 3, ___ 'em!\"",
-    answer: "release", accept: ["release em", "release them"],
-    notTypos: ["released", "releases", "relate", "relapse"],
+  { type: "choice", q: "Finish the meme: \"1, 2, 3, ___ 'em!\"",
+    options: ["release", "squeeze", "catch", "count"], answer: "release",
     source: "https://knowyourmeme.com/memes/funeral-stud-1-2-3-release-em-lord-i-got-some-things-i-need-to-say" },
 
-  { type: "typed", q: "Finish the meme: \"You ladies ___?\"",
-    answer: "alright", accept: ["all right", "you ladies alright", "are you ladies alright"],
-    notTypos: ["already", "bright"],
+  { type: "choice", q: "Finish the meme: \"You ladies ___?\"",
+    options: ["alright", "hungry", "lost", "ready"], answer: "alright",
     source: "https://knowyourmeme.com/memes/you-ladies-alright-omar-the-basketball-referee-catching-ball" },
 
-  { type: "typed", q: "Finish the Costco Guys song: \"We Bring the ___\"",
-    answer: "boom", accept: ["we bring the boom"],
+  { type: "choice", q: "Finish the Costco Guys song: \"We Bring the ___\"",
+    options: ["boom", "cookies", "noise", "fun"], answer: "boom",
     source: "https://knowyourmeme.com/memes/people/aj-and-big-justice" },
 
-  { type: "typed", q: "What does NPC stand for?",
-    answer: "non-player character", accept: ["non-playable character", "non-playing character"],
+  { type: "choice", q: "What does NPC stand for?",
+    options: ["non-player character", "new person coming", "not particularly cool", "no problem, chief"], answer: "non-player character",
     source: "https://www.bustle.com/life/what-does-npc-mean-tiktok-slang-term" },
 
-  { type: "typed", q: "What did Kanye West legally change his name to? (2 letters)",
-    answer: "Ye", source: "https://www.npr.org/2021/10/19/1047263374/kanye-west-name-change-ye" },
+  { type: "choice", q: "What did Kanye West legally change his name to?",
+    options: ["Ye", "Yo", "Ka", "We"], answer: "Ye",
+    source: "https://www.npr.org/2021/10/19/1047263374/kanye-west-name-change-ye" },
 
-  { type: "typed", q: "Finish Kanye's famous line: \"Imma let you ___\"",
-    answer: "finish", accept: ["imma let you finish"], notTypos: ["finished"],
+  { type: "choice", q: "Finish Kanye's famous line: \"Imma let you ___\"",
+    options: ["finish", "sing", "cook", "sleep"], answer: "finish",
     source: "https://knowyourmeme.com/memes/kanye-interrupts-imma-let-you-finish" },
 
-  { type: "typed", q: "What 4-letter word means someone who does way too much for their crush?",
-    answer: "simp", accept: ["simping"],
+  { type: "choice", q: "What do you call someone who does way too much for their crush?",
+    options: ["simp", "yapper", "opp", "noob"], answer: "simp",
     source: "https://www.merriam-webster.com/slang/simp" },
 
-  { type: "typed", q: "In slang, what does \"cap\" mean? (\"No cap!\")",
-    answer: "lie", accept: ["a lie", "lies", "lying", "fake", "false"],
+  { type: "choice", q: "In slang, what does \"cap\" mean? (\"No cap!\")",
+    options: ["lie", "hat", "joke", "secret"], answer: "lie",
     source: "https://www.mentalfloss.com/culture/generations/generation-alpha-slang-terms" },
 
-  { type: "typed", q: "Finish the big 2025 debate: \"100 men vs 1 ___\"",
-    answer: "gorilla", accept: ["gorillas"],
-    notTypos: ["guerrilla", "godzilla"],
+  { type: "choice", q: "Finish the big 2025 debate: \"100 men vs 1 ___\"",
+    options: ["gorilla", "shark", "bear", "lion"], answer: "gorilla",
     source: "https://en.wikipedia.org/wiki/100_men_versus_a_gorilla" },
 
-  { type: "typed", q: "Finish the ad: \"Nothing beats a Jet2 ___\"",
-    answer: "holiday", accept: ["holidays"],
+  { type: "choice", q: "Finish the ad: \"Nothing beats a Jet2 ___\"",
+    options: ["holiday", "flight", "airport", "sandwich"], answer: "holiday",
     source: "https://knowyourmeme.com/memes/nothing-beats-a-jet2-holiday" },
 
-  { type: "typed", q: "What breed is the dog in the Doge meme?",
-    answer: "Shiba Inu", accept: ["shiba"],
+  { type: "choice", q: "What breed is the dog in the Doge meme?",
+    options: ["Shiba Inu", "Pug", "Golden Retriever", "Chihuahua"], answer: "Shiba Inu",
     source: "https://en.wikipedia.org/wiki/Kabosu_(dog)" },
 
-  { type: "typed", q: "Who sings the song you hear when you get Rickrolled?",
-    answer: "Rick Astley", accept: ["astley"],
-    notTypos: ["rick", "rick ross"],
+  { type: "choice", q: "Who sings the song you hear when you get Rickrolled?",
+    options: ["Rick Astley", "Elton John", "Justin Bieber", "Michael Jackson"], answer: "Rick Astley",
     source: "https://melmagazine.com/en-us/story/an-oral-history-of-rickrolling" },
 
-  { type: "typed", q: "Big Chungus is a chunky version of which cartoon rabbit?",
-    answer: "Bugs Bunny", accept: ["bugs"],
-    notTypos: ["bunny"],
+  { type: "choice", q: "Big Chungus is a chunky version of which cartoon rabbit?",
+    options: ["Bugs Bunny", "Roger Rabbit", "Peter Rabbit", "Judy Hopps"], answer: "Bugs Bunny",
     source: "https://en.wikipedia.org/wiki/List_of_Internet_phenomena" },
 
-  { type: "typed", q: "What kind of animal was Harambe?",
-    answer: "gorilla", accept: ["a gorilla"],
-    notTypos: ["guerrilla", "godzilla"],
+  { type: "choice", q: "What kind of animal was Harambe?",
+    options: ["gorilla", "tiger", "panda", "giraffe"], answer: "gorilla",
     source: "https://knowyourmeme.com/memes/harambe-the-gorilla" },
 
-  { type: "typed", q: "Finish the Minecraft movie line: \"I... am ___\"",
-    answer: "Steve", accept: ["i am steve"],
-    notTypos: ["steven", "stevie", "sleeve"],
+  { type: "choice", q: "Finish the Minecraft movie line: \"I... am ___\"",
+    options: ["Steve", "Alex", "Herobrine", "Creeper"], answer: "Steve",
     source: "https://knowyourmeme.com/memes/subcultures/a-minecraft-movie" },
 
-  { type: "typed", q: "Finish the Minecraft movie line: \"Flint and ___\"",
-    answer: "steel", accept: ["flint and steel"],
-    notTypos: ["steep", "steer", "steed"],
+  { type: "choice", q: "Finish the Minecraft movie line: \"Flint and ___\"",
+    options: ["steel", "stone", "wood", "fire"], answer: "steel",
     source: "https://knowyourmeme.com/memes/subcultures/a-minecraft-movie" },
 
-  { type: "typed", q: "Finish the Jack Black song title: \"Steve's Lava ___\"",
-    answer: "Chicken", accept: ["lava chicken"],
-    notTypos: ["thicken", "chickens"],
+  { type: "choice", q: "Finish the Jack Black song title: \"Steve's Lava ___\"",
+    options: ["Chicken", "Pizza", "Bucket", "Monster"], answer: "Chicken",
     source: "https://knowyourmeme.com/memes/steves-lava-chicken" },
 
-  { type: "typed", q: "The most-viewed video on YouTube is \"Baby ___ Dance\"",
-    answer: "Shark", accept: ["baby shark"],
-    notTypos: ["sharp", "share", "shank", "spark", "stark", "snark", "shack"],
+  { type: "choice", q: "The most-viewed video on YouTube is \"Baby ___ Dance\"",
+    options: ["Shark", "Whale", "Penguin", "Monkey"], answer: "Shark",
     source: "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos" },
 
-  { type: "typed", q: "Who sang \"Gangnam Style\"?",
-    answer: "Psy",
+  { type: "choice", q: "Who sang \"Gangnam Style\"?",
+    options: ["Psy", "BTS", "Jungkook", "Pitbull"], answer: "Psy",
     source: "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos" },
 
-  { type: "typed", q: "Which breakfast snack is Nyan Cat's body made of?",
-    answer: "Pop-Tart", accept: ["pop tarts", "a pop tart"],
-    notTypos: ["pop star", "pop art"],
+  { type: "choice", q: "Which breakfast snack is Nyan Cat's body made of?",
+    options: ["Pop-Tart", "Waffle", "Donut", "Toast"], answer: "Pop-Tart",
     source: "https://en.wikipedia.org/wiki/Nyan_Cat" },
 
-  { type: "typed", q: "Finish the Ugandan Knuckles line: \"Do you know da ___?\"",
-    answer: "way", accept: ["wae", "wey", "the way", "da wae", "de wey"],
+  { type: "choice", q: "Finish the Ugandan Knuckles line: \"Do you know da ___?\"",
+    options: ["way", "game", "song", "plan"], answer: "way",
     source: "https://knowyourmeme.com/memes/ugandan-knuckles/" },
 
-  { type: "typed", q: "In 2019, people joked about storming Area ___",
-    answer: "51", accept: ["fifty one", "area 51"],
+  { type: "choice", q: "In 2019, people joked about storming Area ___",
+    options: ["51", "67", "99", "13"], answer: "51",
     source: "https://en.wikipedia.org/wiki/Storm_Area_51" },
 
-  { type: "typed", q: "\"If we ___ run, we can move faster than their bullets\"",
-    answer: "Naruto", accept: ["naruto run"],
+  { type: "choice", q: "\"If we ___ run, we can move faster than their bullets\"",
+    options: ["Naruto", "Goku", "Sonic", "zombie"], answer: "Naruto",
     source: "https://en.wikipedia.org/wiki/Storm_Area_51" },
 
-  { type: "typed", q: "\"Crazy? I was crazy once. They locked me in a rubber room with ___\"",
-    answer: "rats", accept: ["rat"],
-    notTypos: ["arts", "star", "bats", "cats"],
+  { type: "choice", q: "\"Crazy? I was crazy once. They locked me in a rubber room with ___\"",
+    options: ["rats", "clowns", "spiders", "ducks"], answer: "rats",
     source: "https://dailydot.com/memes/crazy-i-was-crazy-once-meme/" },
 
-  { type: "typed", q: "In Fortnite, everyone jumps out of the Battle ___",
-    answer: "Bus", accept: ["battle bus"],
+  { type: "choice", q: "In Fortnite, everyone jumps out of the Battle ___",
+    options: ["Bus", "Plane", "Train", "Boat"], answer: "Bus",
     source: "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale" },
 
-  { type: "typed", q: "When you win Fortnite, you get a Victory ___",
-    answer: "Royale", accept: ["royal", "victory royale"],
-    notTypos: ["royals", "morale"],
+  { type: "choice", q: "When you win Fortnite, you get a Victory ___",
+    options: ["Royale", "Dance", "Crown", "Lap"], answer: "Royale",
     source: "https://en.wikipedia.org/wiki/Fortnite_Battle_Royale" },
 
-  { type: "typed", q: "What animal is the main monster in 99 Nights in the Forest?",
-    answer: "deer", accept: ["a deer"],
-    notTypos: ["reed", "bear", "owl"],
+  { type: "choice", q: "What animal is the main monster in 99 Nights in the Forest?",
+    options: ["deer", "bear", "wolf", "spider"], answer: "deer",
     source: "https://villains.fandom.com/wiki/The_Deer_(99_Nights_in_the_Forest)" },
 
-  { type: "typed", q: "Finish the name of the Roblox farming game: \"Grow a ___\"",
-    answer: "Garden", accept: ["grow a garden"],
-    notTypos: ["harden", "warden", "gardener"],
+  { type: "choice", q: "Finish the name of the Roblox farming game: \"Grow a ___\"",
+    options: ["Garden", "Beard", "Forest", "Farm"], answer: "Garden",
     source: "https://fortune.com/2025/07/30/roblox-video-game-grow-a-garden-viral-summer-hit/" },
 
-  { type: "typed", q: "What first name does MrBeast go by in real life?",
-    answer: "Jimmy", accept: ["james", "jimmy donaldson"],
-    notTypos: ["timmy", "jimmie johnson", "jammy"],
+  { type: "choice", q: "What first name does MrBeast go by in real life?",
+    options: ["Jimmy", "Chris", "Kevin", "Tyler"], answer: "Jimmy",
     source: "https://www.biography.com/youtubers/mrbeast" },
 
-  { type: "typed", q: "Which soccer star is IShowSpeed's idol?",
-    answer: "Ronaldo", accept: ["cristiano ronaldo", "cr7", "cristiano"],
-    notTypos: ["ronaldinho", "rolando"],
+  { type: "choice", q: "Which soccer star is IShowSpeed's idol?",
+    options: ["Ronaldo", "Messi", "Neymar", "Mbappe"], answer: "Ronaldo",
     source: "https://www.dexerto.com/entertainment/ishowspeed-finally-meets-legendary-footballer-cristiano-ronaldo-2181063/" },
 
-  { type: "typed", q: "Freakbob is a freaky version of which cartoon character?",
-    answer: "SpongeBob", accept: ["spongebob squarepants"],
-    notTypos: ["sponge"],
+  { type: "choice", q: "Freakbob is a freaky version of which cartoon character?",
+    options: ["SpongeBob", "Patrick Star", "Shrek", "Homer Simpson"], answer: "SpongeBob",
     source: "https://knowyourmeme.com/editorials/guides/whos-freakbob-the-freakybob-meme-showing-a-freaky-spongebob-explained" },
 
-  { type: "typed", q: "What does G.O.A.T. stand for?",
-    answer: "greatest of all time", accept: ["the greatest of all time"],
+  { type: "choice", q: "What does G.O.A.T. stand for?",
+    options: ["greatest of all time", "got out at ten", "good old awesome trick", "going on a trip"], answer: "greatest of all time",
     source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
 
-  { type: "typed", q: "Someone's online too much. Tell them to go touch ___",
-    answer: "grass", accept: ["touch grass"],
-    notTypos: ["glass", "gross", "brass", "grasp", "crass"],
+  { type: "choice", q: "Someone's online too much. Tell them to go touch ___",
+    options: ["grass", "water", "snow", "sand"], answer: "grass",
     source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
 
-  { type: "typed", q: "Got gossip? Spill the ___",
-    answer: "tea", accept: ["spill the tea"],
+  { type: "choice", q: "Got gossip? Spill the ___",
+    options: ["tea", "milk", "beans", "soup"], answer: "tea",
     source: "https://www.yahoo.com/news/kids-saying-internet-guide-current-190000785.html" },
 
-  { type: "typed", q: "He's doing his thing, so let him ___",
-    answer: "cook", accept: ["let him cook"],
+  { type: "choice", q: "He's doing his thing, so let him ___",
+    options: ["cook", "nap", "run", "cry"], answer: "cook",
     source: "https://knowyourmeme.com/editorials/guides/what-does-let-him-cook-mean-the-phrase-explained" },
 
-  { type: "typed", q: "Finish the movie title: \"KPop ___ Hunters\"",
-    answer: "Demon", accept: ["demons"],
-    notTypos: ["demo", "lemon", "melon"],
+  { type: "choice", q: "Finish the movie title: \"KPop ___ Hunters\"",
+    options: ["Demon", "Dragon", "Ghost", "Vampire"], answer: "Demon",
     source: "https://www.netflix.com/tudum/articles/kpop-demon-hunters-most-popular-netflix-film" },
 
-  { type: "typed", q: "Finish this legendary name: \"Quandale ___\"",
-    answer: "Dingle", accept: ["quandale dingle"],
-    notTypos: ["single", "jingle", "tingle", "mingle", "dangle"],
+  { type: "choice", q: "Finish this legendary name: \"Quandale ___\"",
+    options: ["Dingle", "Dongle", "Jenkins", "Bingle"], answer: "Dingle",
     source: "https://knowyourmeme.com/memes/quandale-dingle" },
 
-  { type: "typed", q: "What Star Wars word became an insult for robots and AI?",
-    answer: "clanker", accept: ["clankers"],
-    notTypos: ["clunker", "blanker", "flanker", "clanger"],
+  { type: "choice", q: "What Star Wars word became an insult for robots and AI?",
+    options: ["clanker", "droid", "beeper", "toaster"], answer: "clanker",
     source: "https://www.npr.org/2025/08/06/nx-s1-5493360/clanker-robot-slur-star-wars" },
 
-  { type: "typed", q: "Finish the freezing 2014 trend: the Ice ___ Challenge",
-    answer: "Bucket", accept: ["ice bucket"],
-    notTypos: ["bracket", "budget"],
+  { type: "choice", q: "Finish the freezing 2014 trend: the Ice ___ Challenge",
+    options: ["Bucket", "Cream", "Cube", "Skating"], answer: "Bucket",
     source: "https://says.com/my/fun/12-internet-challenges-that-went-viral-in-malaysia-in-the-past-decade" },
 
-  { type: "typed", q: "Everyone froze like store dummies in the ___ Challenge",
-    answer: "Mannequin", accept: ["manikin"],
+  { type: "choice", q: "Everyone froze like store dummies in the ___ Challenge",
+    options: ["Mannequin", "Statue", "Zombie", "Robot"], answer: "Mannequin",
     source: "https://en.wikipedia.org/wiki/Mannequin_Challenge" },
 
-  { type: "typed", q: "\"Unc\" is short for which word?",
-    answer: "uncle", accept: ["an uncle"],
-    notTypos: ["uncles", "uncl"],
+  { type: "choice", q: "\"Unc\" is short for which word?",
+    options: ["uncle", "uncool", "unclear", "uncut"], answer: "uncle",
     source: "https://www.merriam-webster.com/slang/unc" },
 
-  { type: "typed", q: "Which green nut is in Dubai chocolate?",
-    answer: "pistachio", accept: ["pistachios"],
+  { type: "choice", q: "Which green nut is in Dubai chocolate?",
+    options: ["pistachio", "walnut", "almond", "cashew"], answer: "pistachio",
     source: "https://amp.knowyourmeme.com/memes/subcultures/dubai-chocolate-bar" },
-
-  /* ---------- MULTIPLE CHOICE ---------- */
 
   { type: "choice", q: "What year did the first Skibidi Toilet episode come out?",
     options: ["2019", "2021", "2023", "2025"], answer: "2023",
@@ -744,6 +696,134 @@ window.QUESTIONS = [
 
   { type: "choice", q: "Which game series is Ugandan Knuckles from?",
     options: ["Sonic the Hedgehog", "Super Mario", "Pokemon", "Crash Bandicoot"], answer: "Sonic the Hedgehog",
-    source: "https://knowyourmeme.com/memes/ugandan-knuckles/" }
+    source: "https://knowyourmeme.com/memes/ugandan-knuckles/" },
+
+  { type: "choice", q: "What is the streamer Clavicular (\"Clav\") known for?",
+    options: ["Looksmaxxing", "Cooking", "Chess", "Magic tricks"], answer: "Looksmaxxing",
+    source: "https://knowyourmeme.com/memes/people/clavicular" },
+
+  { type: "choice", q: "Who \"frame mogged\" Clavicular in a viral 2026 clip?",
+    options: ["An ASU frat leader", "MrBeast", "His own dad", "A mall Santa"], answer: "An ASU frat leader",
+    source: "https://slate.com/life/2026/02/clavicular-asu-looksmaxxing-frame-mogged-explained.html" },
+
+  { type: "choice", q: "If you get \"frame mogged\", what beat you?",
+    options: ["Someone's bigger build", "Someone's better score", "A nicer picture frame", "A faster car"], answer: "Someone's bigger build",
+    source: "https://www.nbcnews.com/pop-culture/viral/mog-maxxing-clavicular-take-over-the-internet-rcna258999" },
+
+  { type: "choice", q: "What is \"jestermaxxing\"?",
+    options: ["Going all in on being funny", "Wearing a crown", "Lifting weights", "Saving money"], answer: "Going all in on being funny",
+    source: "https://www.nbcnews.com/pop-culture/viral/mog-maxxing-clavicular-take-over-the-internet-rcna258999" },
+
+  { type: "choice", q: "\"Chudmaxxing\" is basically the opposite of what?",
+    options: ["Looksmaxxing", "Sleeping in", "Gaming", "Yapping"], answer: "Looksmaxxing",
+    source: "https://en.wiktionary.org/wiki/chudmaxx" },
+
+  { type: "choice", q: "\"Is that hyperpigmentation?\" What is the mom looking at?",
+    options: ["Her kid's drawing of her", "A burnt pancake", "A blurry selfie", "A school photo"], answer: "Her kid's drawing of her",
+    source: "https://knowyourmeme.com/memes/is-that-hyperpigmentation" },
+
+  { type: "choice", q: "In the hyperpigmentation meme, what did the kid draw on mom's face?",
+    options: ["A dot on her cheek", "A mustache", "Sunglasses", "A third eye"], answer: "A dot on her cheek",
+    source: "https://knowyourmeme.com/memes/is-that-hyperpigmentation" },
+
+  { type: "choice", q: "Who sings \"beefin' with my chick while I'm in jail\"?",
+    options: ["Kevin Gates", "Drake", "Bruno Mars", "Post Malone"], answer: "Kevin Gates",
+    source: "https://knowyourmeme.com/memes/beefin-with-my-chick-while-im-in-jail" },
+
+  { type: "choice", q: "Which podcaster was Kevin Gates with in the viral \"in jail\" clip?",
+    options: ["Bobbi Althoff", "Joe Rogan", "Alex Cooper", "Logan Paul"], answer: "Bobbi Althoff",
+    source: "https://knowyourmeme.com/memes/beefin-with-my-chick-while-im-in-jail" },
+
+  { type: "choice", q: "Why was Fish Girl also called \"Nina Girl\"?",
+    options: ["She kept saying \"Nina\"", "It's her real name", "Her fish is named Nina", "She sings like Nina Simone"], answer: "She kept saying \"Nina\"",
+    source: "https://knowyourmeme.com/memes/people/fish-girl-nina-girl" },
+
+  { type: "choice", q: "Finish Nina Girl's famous line: \"Just ___, just ___!\"",
+    options: ["vote", "swim", "dance", "leave"], answer: "vote",
+    source: "https://knowyourmeme.com/memes/just-vote-just-vote-nina-girl" },
+
+  { type: "choice", q: "Which rapper made the song \"FE!N\"?",
+    options: ["Travis Scott", "Eminem", "Snoop Dogg", "Jack Harlow"], answer: "Travis Scott",
+    source: "https://en.wikipedia.org/wiki/Fein_(song)" },
+
+  { type: "choice", q: "Who is featured on Travis Scott's \"FE!N\"?",
+    options: ["Playboi Carti", "Kendrick Lamar", "Lil Nas X", "Ice Spice"], answer: "Playboi Carti",
+    source: "https://en.wikipedia.org/wiki/Fein_(song)" },
+
+  { type: "choice", q: "\"Fein\" is another way to spell which word?",
+    options: ["Fiend", "Fine", "Friend", "Feign"], answer: "Fiend",
+    source: "https://www.songfacts.com/facts/travis-scott/fen" },
+
+  { type: "choice", q: "How did the Hawk Tuah girl get famous?",
+    options: ["A street interview", "A cooking show", "A dance battle", "A spelling bee"], answer: "A street interview",
+    source: "https://www.aol.com/news/hawk-tuah-girl-haliey-welch-173829768.html" },
+
+  { type: "choice", q: "What was the Hawk Tuah girl's podcast called?",
+    options: ["Talk Tuah", "Hawk Talk", "Tuah Time", "The Hawk Nest"], answer: "Talk Tuah",
+    source: "https://decrypt.co/314049/hawk-tuah-podcast-returns-with-ksi-guest-following-past-crypto-controversies" },
+
+  { type: "choice", q: "What did the Hawk Tuah girl launch in 2024 that crashed?",
+    options: ["A crypto coin", "A rocket", "An airline", "A burger chain"], answer: "A crypto coin",
+    source: "https://www.rollingstone.com/culture/culture-news/hawk-tuah-meme-coin-haliey-welch-crypto-1235213606/" },
+
+  { type: "choice", q: "How do you play the \"pumpkin\" trend?",
+    options: ["Take turns saying it louder", "Smash a pumpkin", "Wear orange all day", "Hide a pumpkin in class"], answer: "Take turns saying it louder",
+    source: "https://knowyourmeme.com/memes/pumpkin-tiktok-trend" },
+
+  { type: "choice", q: "What is the \"Dumb Ahh Pumpkin\" known for?",
+    options: ["Big buck teeth", "Being invisible", "Its long hair", "Being bright blue"], answer: "Big buck teeth",
+    source: "https://knowyourmeme.com/editorials/guides/whats-the-dumb-ahh-pumpkin-meme-the-silly-tiktok-jack-o-lanterns-youre-bound-to-see-on-halloween-explained" },
+
+  { type: "choice", q: "What is \"ligma\" in the famous prank?",
+    options: ["A made-up disease", "A Greek letter", "A real planet", "A type of pasta"], answer: "A made-up disease",
+    source: "https://en.wikipedia.org/wiki/Ligma_joke" },
+
+  { type: "choice", q: "Which streamer did a 2018 hoax say had \"ligma\"?",
+    options: ["Ninja", "Pokimane", "Kai Cenat", "xQc"], answer: "Ninja",
+    source: "https://knowyourmeme.com/memes/ninja-ligma-death-hoax" },
+
+  { type: "choice", q: "What kind of party was the TikTok Rizz Party video from?",
+    options: ["A sweet 16", "A wedding", "A retirement party", "A baby shower"], answer: "A sweet 16",
+    source: "https://knowyourmeme.com/memes/tiktok-rizz-party-carnival-boys" },
+
+  { type: "choice", q: "Which song are the TikTok Rizz Party boys singing?",
+    options: ["Carnival", "Baby", "Happy Birthday", "Let It Go"], answer: "Carnival",
+    source: "https://knowyourmeme.com/memes/tiktok-rizz-party-carnival-boys" },
+
+  { type: "choice", q: "What was the TikTok Rizz Party leader wearing?",
+    options: ["A blue tie", "A pink hat", "A cape", "Ski goggles"], answer: "A blue tie",
+    source: "https://knowyourmeme.com/memes/blue-tie-kid-tiktok-rizz-party-leader" },
+
+  { type: "choice", q: "\"The opps are here.\" Who showed up?",
+    options: ["Your rivals", "Your grandparents", "The pizza guy", "Your fans"], answer: "Your rivals",
+    source: "https://www.aol.com/lifestyle/55-gen-alpha-slang-words-111000641.html" },
+
+  { type: "choice", q: "Someone says \"stop larping\". What are you doing?",
+    options: ["Pretending to be something you're not", "Talking too loudly", "Running too fast", "Eating their food"], answer: "Pretending to be something you're not",
+    source: "https://www.merriam-webster.com/slang/larp" },
+
+  { type: "choice", q: "What does LARP stand for?",
+    options: ["Live action role-play", "Laugh and repeat please", "Late at the rizz party", "Loud annoying rude person"], answer: "Live action role-play",
+    source: "https://knowyourmeme.com/memes/larp-larping" },
+
+  { type: "choice", q: "Which rapper made \"quiet on the creek\" famous?",
+    options: ["Saucy Santana", "Lil Yachty", "Travis Scott", "Flo Rida"], answer: "Saucy Santana",
+    source: "https://knowyourmeme.com/memes/quiet-on-the-creek" },
+
+  { type: "choice", q: "Why did you have to be \"quiet on the creek\"?",
+    options: ["So you don't scare the fish", "A baby was sleeping", "Bears were nearby", "It was a library"], answer: "So you don't scare the fish",
+    source: "https://knowyourmeme.com/memes/quiet-on-the-creek" },
+
+  { type: "choice", q: "Which game is the \"huss huss huss\" video from?",
+    options: ["Roblox", "Minecraft", "Fortnite", "Among Us"], answer: "Roblox",
+    source: "https://on4t.com/blog/what-is-the-huss-huss-huss-tiktok-trend-the-roblox-basketball-meme-explained" },
+
+  { type: "choice", q: "What sport is the \"huss huss huss\" guy practicing?",
+    options: ["Basketball", "Golf", "Swimming", "Bowling"], answer: "Basketball",
+    source: "https://on4t.com/blog/what-is-the-huss-huss-huss-tiktok-trend-the-roblox-basketball-meme-explained" },
+
+  { type: "choice", q: "In \"huss huss huss\", what is everyone else in town doing?",
+    options: ["Partying without him", "Sleeping", "Hiding from him", "Doing homework"], answer: "Partying without him",
+    source: "https://newmeme.wiki/meme/huss-huss-huss-meme" }
 
 ];

@@ -87,31 +87,23 @@
 
   function pickRound() {
     function isNew(q) { return seen.indexOf(q.q) === -1; }
-    function count(list, type) { return list.filter(function (q) { return q.type === type; }).length; }
     var fresh = bank.filter(isNew);
     // Nearly everything has been asked: bring back the older half, but not the recent ones.
-    if (fresh.length < ROUND * 1.5 || count(fresh, "typed") < 6 || count(fresh, "choice") < 9) {
+    if (fresh.length < ROUND * 1.5) {
       seen = seen.slice(-Math.floor(bank.length / 2));
       fresh = bank.filter(isNew);
     }
-    // Keep typed and multiple choice mixed, in proportion to what is left.
-    var left = { typed: Math.round(ROUND * count(fresh, "typed") / (fresh.length || 1)) };
-    left.typed = Math.max(4, Math.min(ROUND - 4, left.typed));
-    left.choice = ROUND - left.typed;
-
     var picked = [];
     function take(list, allowed) {
-      list.forEach(function (q) {
-        if (picked.length < ROUND && picked.indexOf(q) === -1 && allowed(q)) { picked.push(q); left[q.type]--; }
+      shuffle(list).forEach(function (q) {
+        if (picked.length < ROUND && picked.indexOf(q) === -1 && allowed(q)) { picked.push(q); }
       });
     }
     function noClash(q) { return !picked.some(function (p) { return clash(p, q); }); }
-    fresh = shuffle(fresh);
-    take(fresh, function (q) { return left[q.type] > 0 && noClash(q); });
     take(fresh, noClash);
-    take(shuffle(bank), noClash);              // only needed for a small questions.js
-    take(shuffle(bank), function () { return true; });
-    return shuffle(picked);
+    take(bank.slice(), noClash);              // only needed for a small questions.js
+    take(bank.slice(), function () { return true; });
+    return picked;
   }
 
   /* ---- playing ---- */
