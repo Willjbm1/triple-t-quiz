@@ -1,0 +1,12 @@
+Put your three files in this folder, named exactly:
+
+  chaser.png      the picture of Triple T
+  step.mp3        his footstep sound
+  jumpscare.mp3   the jumpscare sound
+
+Then refresh the game in your browser. The start screen says which
+files it found.
+
+If a file isn't found, Windows may be hiding the end of its name, so
+"chaser.png" could really be "chaser.png.png". In File Explorer, choose
+View > Show > File name extensions to see the full name.

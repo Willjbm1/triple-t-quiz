@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triple T Is Coming</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="hall" aria-hidden="true"></canvas>
+
+<header id="hud">
+  <div id="progress" class="playing-only"></div>
+  <div id="strikes" class="playing-only" role="img"></div>
+  <div class="hud-buttons">
+    <button id="restart-hud" class="small playing-only" type="button">Restart</button>
+    <button id="mute" class="small" type="button" aria-pressed="false">Mute</button>
+  </div>
+</header>
+
+<main>
+  <section id="screen-start" class="screen">
+    <h1>Triple T is coming</h1>
+    <p class="lead">15 questions. 10 seconds each. Every wrong answer brings him closer.
+      <strong>The 5th one, he gets you.</strong></p>
+    <p class="warning"><strong>Jumpscare warning:</strong> this game has a sudden scary picture,
+      a loud noise and flickering lights. Turn your volume down first if you need to.</p>
+    <p id="problem" role="alert" hidden></p>
+    <button id="start" class="big" type="button">Start</button>
+    <ul id="files" aria-label="Your files"></ul>
+  </section>
+
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="timer"><div id="timer-bar"></div></div>
+    <div class="question-row">
+      <h2 id="question"></h2>
+      <div id="seconds" aria-hidden="true"></div>
+    </div>
+    <div id="options"></div>
+    <form id="typed" autocomplete="off">
+      <input id="answer" type="text" aria-labelledby="question" maxlength="60"
+             autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer">
+      <button type="submit">Enter</button>
+    </form>
+    <p id="feedback" role="status"></p>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <p id="end-kicker"></p>
+    <h2 id="end-title"></h2>
+    <p id="end-score"></p>
+    <p id="end-note"></p>
+    <button id="restart" class="big" type="button">Play again</button>
+  </section>
+</main>
+
+<div id="scare" hidden aria-hidden="true"></div>
+
+<script src="questions.js"></script>
+<script src="matching.js"></script>
+<script src="sound.js"></script>
+<script src="hallway.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
