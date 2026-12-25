@@ -80,7 +80,8 @@ h2#question { margin: 0 0 16px; font-size: 24px; line-height: 1.3; font-weight: 
 
 #scare { position: fixed; inset: 0; z-index: 5; background: #160302; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 #scare > * { animation: lunge .32s cubic-bezier(.2,.9,.3,1) both, shake .13s linear .32s 11; }
-#scare img { width: 100%; height: 100%; object-fit: contain; }
+/* Fills the screen from the top of the picture, so a tall picture shows the face up close. */
+#scare img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .placeholder { display: flex; align-items: center; justify-content: center; text-align: center; width: min(60vw, 60vh); height: 88vh; background: #777; color: #111; font-size: 28px; }
 @keyframes lunge { from { transform: scale(.35); } to { transform: scale(1.12); } }
 @keyframes shake {
