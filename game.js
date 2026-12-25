@@ -251,9 +251,9 @@
 
   function setMuted(muted) {
     Sound.setMuted(muted);
-    el.mute.textContent = muted ? "Unmute" : "Mute";
+    el.mute.textContent = muted ? "Sound is OFF" : "Sound is on";
+    el.mute.classList.toggle("off", muted);
     el.mute.setAttribute("aria-pressed", String(muted));
-    try { localStorage.setItem("triple-t-muted", muted ? "1" : "0"); } catch (e) { /* private window */ }
   }
 
   function showFiles() {
@@ -290,7 +290,5 @@
 
   loadBank();
   showFiles();
-  var saved = null;
-  try { saved = localStorage.getItem("triple-t-muted"); } catch (e) { /* private window */ }
-  setMuted(saved === "1");
+  setMuted(false);      // every visit starts with the sound on
 })();

@@ -5,7 +5,7 @@
 
   var ctx = null, master = null, hum = null;
   var muted = false, tension = 0, loops = null;
-  var files = { step: load("assets/step.mp3"), jumpscare: load("assets/jumpscare.mp3") };
+  var files = { step: load("assets/step.mp3?v=7"), jumpscare: load("assets/jumpscare.mp3?v=7") };
 
   function load(path) {
     var file = { audio: new Audio(), state: "loading", onchange: null };
@@ -30,6 +30,17 @@
       master = ctx.createGain();
       master.gain.value = muted ? 0 : 1;
       master.connect(ctx.destination);
+      // Online, make jumpscare.mp3 louder. Browsers don't allow this for a double-clicked file.
+      if (/^http/.test(location.protocol)) {
+        var boost = ctx.createGain(), limit = ctx.createDynamicsCompressor();
+        boost.gain.value = 1.8;
+        ctx.createMediaElementSource(files.jumpscare.audio).connect(boost);
+        boost.connect(limit); limit.connect(ctx.destination);
+      }
+      // Starting and stopping it during a click lets phones play it later without one.
+      var p = files.jumpscare.audio.play();
+      if (p) { p.catch(function () {}); }
+      files.jumpscare.audio.pause();
     }
     if (ctx.state === "suspended") { ctx.resume(); }
   }
@@ -71,21 +82,19 @@
   function jumpscare() {
     stopAmbience();
     files.step.audio.pause();
-    play("jumpscare", 1, function () {});     // no file: only the low rumble until the lunge
-    tone(46, 70, 2.4, 0.3, "sine");
+    play("jumpscare", 1, function () {});     // no file: silence until the lunge
   }
 
-  // The hit when he lunges: a deep boom, a burst of noise and a falling scream.
+  // The hit when he lunges. Kept quiet so your jumpscare.mp3 is the main sound.
   function slam() {
     if (!ctx) { return; }
     var t = ctx.currentTime, length = 1.5, buffer = ctx.createBuffer(1, ctx.sampleRate * length, ctx.sampleRate);
     var data = buffer.getChannelData(0), i;
     for (i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3); }
     var noise = ctx.createBufferSource(), gain = ctx.createGain();
-    noise.buffer = buffer; gain.gain.value = 0.3;
+    noise.buffer = buffer; gain.gain.value = 0.07;
     noise.connect(gain); gain.connect(master); noise.start(t);
-    tone(120, 28, 1.4, 0.5, "sine");
-    tone(880, 180, 1.2, 0.14, "sawtooth"); tone(933, 170, 1.2, 0.14, "sawtooth");
+    tone(120, 28, 0.9, 0.25, "sine");
   }
 
   function heartbeat() {

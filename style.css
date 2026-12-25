@@ -51,6 +51,7 @@ button {
 button:hover:not(:disabled) { background: #35361f; border-color: var(--lamp); }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
 button.small { font-size: 15px; padding: 6px 12px; }
+#mute.off { background: #8e1b10; border-color: #ef5a45; color: #fff; font-weight: bold; }
 button.big { font-family: var(--display); font-size: 28px; text-transform: uppercase; padding: 10px 34px; background: var(--lamp); color: #16160c; border-color: var(--lamp); }
 button.big:hover:not(:disabled) { background: #efe98f; }
 button:disabled { cursor: default; }
